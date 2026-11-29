@@ -1,304 +1,1168 @@
-/* CONFIGURAÇÕES GERAIS */
+/* ============================================================
+   BURGER ZY - FOLHA DE ESTILOS
+   Versão 1.4 - Código didático
+   ============================================================
+   Este arquivo controla as cores, os espaçamentos, os tamanhos
+   e o comportamento visual da página.
+*/
+
+
+/* ============================================================
+   BLOCO 1 - VARIÁVEIS DE COR
+   ============================================================
+   As variáveis guardam valores usados várias vezes.
+   Assim, se a cor mudar, basta alterar em um lugar só.
+*/
+
+:root {
+
+    /* Amarelo principal da marca. */
+    --amarelo: #FFC928;
+
+    /* Amarelo mais escuro, usado no hover. */
+    --amarelo-escuro: #E5AD00;
+
+    /* Preto usado em textos e fundos. */
+    --preto: #111111;
+
+    /* Cinza para textos secundários. */
+    --cinza: #555555;
+
+    /* Cinza claro para o rodapé. */
+    --cinza-claro: #CCCCCC;
+
+    /* Branco para fundos. */
+    --branco: #FFFFFF;
+
+}
+
+
+/* ============================================================
+   BLOCO 2 - RESET E CONFIGURAÇÕES GERAIS
+   ============================================================
+   O reset remove espaçamentos padrão dos navegadores.
+*/
+
 * {
+
+    /* Remove margens padrão. */
     margin: 0;
+
+    /* Remove preenchimentos padrão. */
     padding: 0;
+
+    /* Faz a largura incluir borda e padding. */
     box-sizing: border-box;
+
 }
 
+
+/* Rolagem suave ao clicar em links internos. */
+html {
+
+    /* Ativa a rolagem suave. */
+    scroll-behavior: smooth;
+
+}
+
+
+/* Configurações gerais do corpo da página. */
 body {
-    font-family: Arial, sans-serif;
-    color: #111111;
-    background-color: #FFFFFF;
+
+    /* Define a fonte do sistema. */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    /* Define a cor padrão do texto. */
+    color: var(--preto);
+
+    /* Define o fundo branco. */
+    background-color: var(--branco);
+
+    /* Define o espaçamento entre linhas. */
     line-height: 1.5;
+
 }
 
+
+/* Configurações dos títulos. */
 h1, h2 {
+
+    /* Espaço abaixo do título. */
     margin-bottom: 10px;
+
+    /* Altura de linha mais compacta. */
+    line-height: 1.2;
+
 }
 
 
-/* CABEÇALHO */
-.cabecalho {
-    padding: 10px;
-    text-align: center;
-    border-bottom: 4px solid #FFC928;
-}
+/* Impede que imagens ultrapassem o container. */
+img {
 
-.cabecalho img {
-    width: 250px;
-    max-width: 90%;
-    height: 85px;
-    object-fit: cover;
+    /* Largura máxima de 100% do container. */
+    max-width: 100%;
+
 }
 
 
-/* BANNER ESTÁTICO */
-.banner img {
-    display: block;
-    width: 100%;
-    height: auto;
+/* Contorno visível para navegação por teclado. */
+a:focus-visible,
+button:focus-visible {
+
+    /* Cor do contorno. */
+    outline: 3px solid var(--amarelo);
+
+    /* Distância entre o contorno e o elemento. */
+    outline-offset: 3px;
+
 }
 
 
-/* CARDÁPIO */
-.cardapio {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
-    text-align: center;
-}
+/* Classe que esconde visualmente, mas mantém para leitores de tela. */
+.sr-only {
 
-.cardapio h1 {
-    font-size: 32px;
-}
+    /* Posiciona fora do fluxo visual. */
+    position: absolute;
 
-.cardapio > p {
-    margin-bottom: 20px;
-    color: #555555;
-}
+    /* Largura mínima. */
+    width: 1px;
 
+    /* Altura mínima. */
+    height: 1px;
 
-/* GALERIA COM OITO PRODUTOS */
-.galeria {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
+    /* Remove padding. */
+    padding: 0;
 
-.produto {
-    padding: 5px;
-    border: 2px solid #FFC928;
-    border-radius: 7px;
-    background-color: #FFFFFF;
-    color: #111111;
-    cursor: pointer;
-    font-size: 15px;
-}
+    /* Remove margem. */
+    margin: -1px;
 
-.produto img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-}
+    /* Esconde o excesso. */
+    overflow: hidden;
 
-.nome-produto {
-    display: block;
-    padding: 7px;
-    font-weight: bold;
-}
+    /* Recorta o elemento. */
+    clip: rect(0, 0, 0, 0);
 
-.produto:hover {
-    border-color: #111111;
-}
+    /* Impede quebra de linha. */
+    white-space: nowrap;
 
-
-/* APRESENTAÇÃO DA HAMBURGUERIA */
-.sobre {
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 30px 20px;
-    border-top: 3px solid #FFC928;
-    text-align: center;
-}
-
-.sobre h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
-}
-
-.sobre p {
-    color: #555555;
-    font-size: 16px;
-}
-
-
-/* CONTATO E WHATSAPP */
-.contato {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 35px 20px;
-    background-color: #111111;
-    color: #FFFFFF;
-    border-top: 4px solid #FFC928;
-    border-bottom: 4px solid #FFC928;
-    text-align: center;
-}
-
-.botao-whatsapp {
-    padding: 13px 25px;
-    border-radius: 25px;
-    background-color: #FFC928;
-    color: #111111;
-    text-decoration: none;
-    font-weight: bold;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-
-.botao-whatsapp:hover {
-    background-color: #E5AD00;
-}
-
-.botao-whatsapp img {
-    width: 22px;
-    height: 22px;
-    display: block;
-    transform: translateY(-1px); /*para alinhar a logo do whatsapp com a base do texto*/
-}
-
-/* LOCALIZAÇÃO */
-.localizacao {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
-    text-align: center;
-}
-
-.localizacao iframe {
-    width: 100%;
-    height: 300px;
-    margin-top: 15px;
+    /* Remove borda. */
     border: 0;
-    border-radius: 7px;
+
 }
 
 
+/* ============================================================
+   BLOCO 3 - CABEÇALHO
+   ============================================================
+   O cabeçalho exibe a logomarca no topo da página.
+*/
 
-/* RODAPÉ */
+.cabecalho {
+
+    /* Espaçamento interno. */
+    padding: 10px;
+
+    /* Centraliza o conteúdo. */
+    text-align: center;
+
+    /* Linha amarela na parte inferior. */
+    border-bottom: 4px solid var(--amarelo);
+
+}
+
+
+/* Configurações da logo do cabeçalho. */
+.cabecalho img {
+
+    /* Largura da logo. */
+    width: 300px;
+
+    /* Largura máxima em telas pequenas. */
+    max-width: 90%;
+
+    /* Altura automática para não distorcer. */
+    height: auto;
+
+    /* Mantém a imagem inteira dentro da área. */
+    object-fit: contain;
+
+}
+
+
+/* ============================================================
+   BLOCO 4 - BANNER
+   ============================================================
+   O banner ocupa toda a largura da tela.
+*/
+
+.banner img {
+
+    /* Remove o espaço abaixo da imagem. */
+    display: block;
+
+    /* Ocupa 100% da largura. */
+    width: 100%;
+
+    /* Mantém a proporção da imagem. */
+    height: auto;
+
+}
+
+
+/* ============================================================
+   BLOCO 5 - CARDÁPIO
+   ============================================================
+   Esta área organiza o título e a galeria de produtos.
+*/
+
+.cardapio {
+
+    /* Largura máxima do conteúdo. */
+    max-width: 1000px;
+
+    /* Centraliza horizontalmente. */
+    margin: 35px auto;
+
+    /* Espaçamento lateral. */
+    padding: 0 20px;
+
+    /* Centraliza o texto. */
+    text-align: center;
+
+}
+
+
+/* Título do cardápio. */
+.cardapio h2 {
+
+    /* Tamanho do título. */
+    font-size: 32px;
+
+}
+
+
+/* Parágrafo de apoio do cardápio. */
+.cardapio > p {
+
+    /* Espaço abaixo do texto. */
+    margin-bottom: 20px;
+
+    /* Cor cinza. */
+    color: var(--cinza);
+
+}
+
+
+/* ============================================================
+   BLOCO 6 - GALERIA DE PRODUTOS
+   ============================================================
+   A galeria usa CSS Grid para criar colunas.
+*/
+
+.galeria {
+
+    /* Exibe os itens em grade. */
+    display: grid;
+
+    /* Cria quatro colunas iguais. */
+    grid-template-columns: repeat(4, 1fr);
+
+    /* Espaço entre os cards. */
+    gap: 15px;
+
+}
+
+
+/* Estilo de cada botão de produto. */
+.produto {
+
+    /* Espaçamento interno. */
+    padding: 5px;
+
+    /* Borda amarela. */
+    border: 2px solid var(--amarelo);
+
+    /* Cantos arredondados. */
+    border-radius: 7px;
+
+    /* Fundo branco. */
+    background-color: var(--branco);
+
+    /* Cor do texto. */
+    color: var(--preto);
+
+    /* Cursor de clique. */
+    cursor: pointer;
+
+    /* Herda a fonte do body. */
+    font: inherit;
+
+    /* Tamanho do texto. */
+    font-size: 15px;
+
+    /* Transição suave da borda. */
+    transition: border-color 0.2s ease;
+
+}
+
+
+/* Imagem dentro do botão de produto. */
+.produto img {
+
+    /* Remove espaço abaixo da imagem. */
+    display: block;
+
+    /* Ocupa toda a largura do card. */
+    width: 100%;
+
+    /* Mantém proporção 4:3. */
+    aspect-ratio: 4 / 3;
+
+    /* Recorta a imagem para preencher o espaço. */
+    object-fit: cover;
+
+    /* Arredonda levemente a imagem. */
+    border-radius: 4px;
+
+}
+
+
+/* Nome do produto. */
+.nome-produto {
+
+    /* Exibe como bloco. */
+    display: block;
+
+    /* Espaçamento interno. */
+    padding: 7px;
+
+    /* Texto em negrito. */
+    font-weight: bold;
+
+}
+
+
+/* Efeito ao passar o mouse. */
+.produto:hover {
+
+    /* Muda a borda para preto. */
+    border-color: var(--preto);
+
+}
+
+
+/* Efeito ao navegar pelo teclado. */
+.produto:focus-visible {
+
+    /* Contorno preto. */
+    outline: 3px solid var(--preto);
+
+    /* Distância do contorno. */
+    outline-offset: 2px;
+
+}
+
+
+/* ============================================================
+   BLOCO 7 - SOBRE A HAMBURGUERIA
+   ============================================================
+   Esta seção apresenta a marca.
+*/
+
+.sobre {
+
+    /* Largura máxima. */
+    max-width: 800px;
+
+    /* Centraliza horizontalmente. */
+    margin: 40px auto;
+
+    /* Espaçamento interno. */
+    padding: 30px 20px;
+
+    /* Linha amarela no topo. */
+    border-top: 3px solid var(--amarelo);
+
+    /* Centraliza o texto. */
+    text-align: center;
+
+}
+
+
+/* Título da seção sobre. */
+.sobre h2 {
+
+    /* Tamanho do título. */
+    font-size: 28px;
+
+    /* Espaço abaixo do título. */
+    margin-bottom: 15px;
+
+}
+
+
+/* Texto da seção sobre. */
+.sobre p {
+
+    /* Cor cinza. */
+    color: var(--cinza);
+
+    /* Tamanho do texto. */
+    font-size: 16px;
+
+}
+
+
+/* ============================================================
+   BLOCO 8 - CONTATO E WHATSAPP
+   ============================================================
+   Esta seção usa Flexbox para alinhar texto e botão.
+*/
+
+.contato {
+
+    /* Ativa o Flexbox. */
+    display: flex;
+
+    /* Distribui o espaço entre os itens. */
+    justify-content: space-between;
+
+    /* Alinha os itens verticalmente ao centro. */
+    align-items: center;
+
+    /* Permite quebra de linha. */
+    flex-wrap: wrap;
+
+    /* Espaço entre os itens. */
+    gap: 40px;
+
+    /* Espaçamento interno. */
+    padding: 45px 40px;
+
+    /* Fundo preto. */
+    background-color: var(--preto);
+
+    /* Texto branco. */
+    color: var(--branco);
+
+    /* Linha amarela no topo. */
+    border-top: 4px solid var(--amarelo);
+
+    /* Linha amarela na base. */
+    border-bottom: 4px solid var(--amarelo);
+
+}
+
+
+/* Bloco de texto do contato. */
+.contato-texto {
+
+    /* Alinha o texto à esquerda. */
+    text-align: left;
+
+}
+
+
+/* Botão do WhatsApp. */
+.botao-whatsapp {
+
+    /* Espaçamento interno. */
+    padding: 13px 25px;
+
+    /* Cantos arredondados. */
+    border-radius: 25px;
+
+    /* Fundo amarelo. */
+    background-color: var(--amarelo);
+
+    /* Texto preto. */
+    color: var(--preto);
+
+    /* Remove sublinhado. */
+    text-decoration: none;
+
+    /* Texto em negrito. */
+    font-weight: bold;
+
+    /* Exibe como flexível. */
+    display: inline-flex;
+
+    /* Alinha o conteúdo verticalmente. */
+    align-items: center;
+
+    /* Centraliza o conteúdo horizontalmente. */
+    justify-content: center;
+
+    /* Espaço entre ícone e texto. */
+    gap: 10px;
+
+    /* Impede que o botão encolha. */
+    flex-shrink: 0;
+
+    /* Transição suave do fundo. */
+    transition: background-color 0.2s ease;
+
+}
+
+
+/* Efeito hover do botão. */
+.botao-whatsapp:hover {
+
+    /* Fundo amarelo mais escuro. */
+    background-color: var(--amarelo-escuro);
+
+}
+
+
+/* Contorno ao navegar por teclado. */
+.botao-whatsapp:focus-visible {
+
+    /* Contorno branco. */
+    outline-color: var(--branco);
+
+}
+
+
+/* Ícone dentro do botão. */
+.botao-whatsapp img {
+
+    /* Largura do ícone. */
+    width: 22px;
+
+    /* Altura do ícone. */
+    height: 22px;
+
+    /* Remove espaço abaixo. */
+    display: block;
+
+    /* Ajuste fino de alinhamento. */
+    transform: translateY(-1px);
+
+}
+
+
+/* ============================================================
+   BLOCO 9 - LOCALIZAÇÃO
+   ============================================================
+   Esta seção exibe o mapa.
+*/
+
+.localizacao {
+
+    /* Largura máxima. */
+    max-width: 1000px;
+
+    /* Centraliza horizontalmente. */
+    margin: 35px auto;
+
+    /* Espaçamento lateral. */
+    padding: 0 20px;
+
+    /* Centraliza o texto. */
+    text-align: center;
+
+}
+
+
+/* Configurações do mapa. */
+.localizacao iframe {
+
+    /* Remove espaço abaixo. */
+    display: block;
+
+    /* Ocupa toda a largura. */
+    width: 100%;
+
+    /* Altura do mapa. */
+    height: 300px;
+
+    /* Espaço acima do mapa. */
+    margin-top: 15px;
+
+    /* Remove a borda padrão. */
+    border: 0;
+
+    /* Arredonda os cantos. */
+    border-radius: 7px;
+
+}
+
+
+/* ============================================================
+   BLOCO 10 - RODAPÉ
+   ============================================================
+   O rodapé reúne logo, contato e redes sociais.
+*/
 
 .rodape {
+
+    /* Ativa o Flexbox. */
     display: flex;
+
+    /* Distribui o espaço ao redor dos itens. */
     justify-content: space-around;
+
+    /* Alinha verticalmente ao centro. */
     align-items: center;
+
+    /* Permite quebra de linha. */
     flex-wrap: wrap;
+
+    /* Espaço entre os itens. */
     gap: 20px;
+
+    /* Espaçamento interno. */
     padding: 30px 20px;
-    background-color: #111111;
-    color: #FFFFFF;
-    border-top: 4px solid #FFC928;
+
+    /* Fundo preto. */
+    background-color: var(--preto);
+
+    /* Texto branco. */
+    color: var(--branco);
+
+    /* Linha amarela no topo. */
+    border-top: 4px solid var(--amarelo);
+
 }
 
+
+/* Logo do rodapé. */
 .rodape img {
-    width: 180px;
-    height: 60px;
-    object-fit: cover;
+
+    /* Largura da logo. */
+    width: 150px;
+
+    /* Altura automática. */
+    height: auto;
+
+    /* Mantém a imagem inteira. */
+    object-fit: contain;
+
 }
 
+
+/* Bloco de endereço e telefone. */
+.informacoes {
+
+    /* Remove o itálico padrão da tag address. */
+    font-style: normal;
+
+}
+
+
+/* Parágrafos do endereço. */
 .informacoes p {
+
+    /* Espaçamento vertical. */
     margin: 5px 0;
+
 }
 
-/* ÍCONES DAS REDES SOCIAIS */
+
+/* Links dentro do endereço. */
+.informacoes a {
+
+    /* Herda a cor do texto. */
+    color: inherit;
+
+    /* Mantém o sublinhado. */
+    text-decoration: underline;
+
+}
+
+
+/* Efeito hover dos links do endereço. */
+.informacoes a:hover {
+
+    /* Muda para amarelo. */
+    color: var(--amarelo);
+
+}
+
+
+/* ============================================================
+   BLOCO 11 - REDES SOCIAIS
+   ============================================================
+   Os ícones ficam dentro de círculos.
+*/
 
 .redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
 
-.redes-sociais a {
+    /* Ativa o Flexbox. */
     display: flex;
+
+    /* Alinha verticalmente ao centro. */
     align-items: center;
+
+    /* Centraliza horizontalmente. */
     justify-content: center;
+
+    /* Espaço entre os ícones. */
+    gap: 15px;
+
+}
+
+
+/* Link de cada rede social. */
+.redes-sociais a {
+
+    /* Ativa o Flexbox. */
+    display: flex;
+
+    /* Alinha verticalmente ao centro. */
+    align-items: center;
+
+    /* Centraliza horizontalmente. */
+    justify-content: center;
+
+    /* Largura do círculo. */
     width: 42px;
+
+    /* Altura do círculo. */
     height: 42px;
-    border: 1px solid #FFC928;
+
+    /* Borda amarela. */
+    border: 1px solid var(--amarelo);
+
+    /* Deixa o círculo redondo. */
     border-radius: 50%;
-    color: #FFC928;
+
+    /* Cor do ícone. */
+    color: var(--amarelo);
+
+    /* Remove sublinhado. */
     text-decoration: none;
+
+    /* Transição suave. */
+    transition: background-color 0.2s ease, color 0.2s ease;
+
 }
 
-.redes-sociais svg {
+
+/* Imagem do ícone. */
+.redes-sociais img {
+
+    /* Remove espaço abaixo. */
+    display: block;
+
+    /* Largura do ícone. */
     width: 22px;
+
+    /* Altura do ícone. */
     height: 22px;
+
 }
 
+
+/* Efeito hover do link. */
 .redes-sociais a:hover {
-    background-color: #FFC928;
-    color: #111111;
+
+    /* Fundo amarelo. */
+    background-color: var(--amarelo);
+
+    /* Ícone preto. */
+    color: var(--preto);
+
 }
 
-/* ÍCONE DO ANOTAI */
 
+/* Inverte a cor do SVG no hover e no foco. */
+.redes-sociais a:hover img,
+.redes-sociais a:focus-visible img {
+
+    /* Deixa o ícone preto. */
+    filter: brightness(0);
+
+}
+
+
+/* Contorno ao navegar por teclado. */
+.redes-sociais a:focus-visible {
+
+    /* Contorno branco. */
+    outline-color: var(--branco);
+
+    /* Fundo amarelo. */
+    background-color: var(--amarelo);
+
+    /* Ícone preto. */
+    color: var(--preto);
+
+}
+
+
+/* Ícone textual do AnotAI. */
 .icone-anotai {
+
+    /* Tamanho do texto. */
     font-size: 14px;
+
+    /* Texto em negrito. */
     font-weight: bold;
+
 }
 
-/* DIREITOS AUTORAIS */
+
+/* ============================================================
+   BLOCO 12 - DIREITOS AUTORAIS
+   ============================================================
+*/
 
 .direitos {
+
+    /* Ocupa toda a largura. */
     width: 100%;
+
+    /* Centraliza o texto. */
     text-align: center;
+
+    /* Tamanho menor. */
     font-size: 13px;
-    color: #CCCCCC;
+
+    /* Cor cinza claro. */
+    color: var(--cinza-claro);
+
 }
 
 
+/* ============================================================
+   BLOCO 13 - JANELA DE PRODUTO
+   ============================================================
+   Estilos do dialog que mostra os detalhes do produto.
+*/
 
-/* JANELA DE INFORMAÇÕES DO PRODUTO */
 #janela-produto {
+
+    /* Largura de 90% da tela. */
     width: 90%;
+
+    /* Largura máxima. */
     max-width: 500px;
+
+    /* Altura máxima. */
+    max-height: 90vh;
+
+    /* Centraliza a janela. */
     margin: auto;
-    padding: 25px;
+
+    /* Remove padding externo. */
+    padding: 0;
+
+    /* Remove borda padrão. */
     border: none;
+
+    /* Cantos arredondados. */
     border-radius: 8px;
+
+    /* Fundo branco. */
+    background-color: var(--branco);
+
+    /* Texto preto. */
+    color: var(--preto);
+
+    /* Sombra ao redor. */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    /* Permite rolagem interna. */
+    overflow-y: auto;
+
 }
 
+
+/* Fundo escuro atrás da janela. */
 #janela-produto::backdrop {
-    background-color: #000000BB;
+
+    /* Preto com transparência. */
+    background-color: rgba(0, 0, 0, 0.73);
+
 }
 
+
+/* Container interno da janela. */
+.conteudo-dialogo {
+
+    /* Referência para posicionar o botão de fechar. */
+    position: relative;
+
+    /* Espaçamento interno. */
+    padding: 25px;
+
+}
+
+
+/* Imagem ampliada do produto. */
 #imagem-ampliada {
+
+    /* Remove espaço abaixo. */
     display: block;
+
+    /* Ocupa toda a largura. */
     width: 100%;
+
+    /* Altura máxima. */
     max-height: 55vh;
+
+    /* Mantém a imagem inteira. */
     object-fit: contain;
-    margin: 15px auto;
+
+    /* Espaçamento vertical. */
+    margin: 10px auto 15px;
+
 }
 
+
+/* Botão de fechar. */
 #fechar {
-    float: right;
-    padding: 5px 10px;
+
+    /* Posiciona em relação ao container. */
+    position: absolute;
+
+    /* Distância do topo. */
+    top: 10px;
+
+    /* Distância da direita. */
+    right: 10px;
+
+    /* Ativa o Flexbox. */
+    display: flex;
+
+    /* Alinha verticalmente. */
+    align-items: center;
+
+    /* Centraliza horizontalmente. */
+    justify-content: center;
+
+    /* Largura do botão. */
+    width: 36px;
+
+    /* Altura do botão. */
+    height: 36px;
+
+    /* Remove padding. */
+    padding: 0;
+
+    /* Remove borda. */
     border: none;
-    background-color: #FFC928;
+
+    /* Deixa redondo. */
+    border-radius: 50%;
+
+    /* Fundo amarelo. */
+    background-color: var(--amarelo);
+
+    /* Texto preto. */
+    color: var(--preto);
+
+    /* Cursor de clique. */
     cursor: pointer;
+
+    /* Herda a fonte. */
+    font: inherit;
+
+    /* Tamanho do X. */
+    font-size: 22px;
+
+    /* Negrito. */
     font-weight: bold;
+
+    /* Altura de linha. */
+    line-height: 1;
+
+    /* Transição suave. */
+    transition: background-color 0.2s ease;
+
 }
 
 
-/* AJUSTES PARA TABLETS */
+/* Hover do botão de fechar. */
+#fechar:hover {
+
+    /* Fundo amarelo escuro. */
+    background-color: var(--amarelo-escuro);
+
+}
+
+
+/* Contorno ao navegar por teclado. */
+#fechar:focus-visible {
+
+    /* Contorno preto. */
+    outline: 3px solid var(--preto);
+
+    /* Distância do contorno. */
+    outline-offset: 2px;
+
+}
+
+
+/* Título dentro da janela. */
+#nome-ampliado {
+
+    /* Espaço à direita para não encostar no X. */
+    padding-right: 40px;
+
+}
+
+
+/* Descrição dentro da janela. */
+#descricao-ampliada {
+
+    /* Cor cinza. */
+    color: var(--cinza);
+
+    /* Altura de linha. */
+    line-height: 1.6;
+
+}
+
+
+/* ============================================================
+   BLOCO 14 - RESPONSIVIDADE
+   ============================================================
+   Os media queries adaptam o layout a telas menores.
+*/
+
+
+/* Tablets e telas médias. */
 @media (max-width: 800px) {
+
+    /* A galeria passa para duas colunas. */
     .galeria {
+
+        /* Duas colunas iguais. */
         grid-template-columns: repeat(2, 1fr);
+
     }
+
 }
 
 
-/* AJUSTES PARA CELULARES */
+/* Celulares. */
 @media (max-width: 500px) {
+
+    /* A galeria continua com duas colunas. */
     .galeria {
+
+        /* Duas colunas iguais. */
         grid-template-columns: repeat(2, 1fr);
+
+        /* Espaço menor entre os cards. */
         gap: 10px;
+
     }
 
-    .cardapio h1 {
+    /* Título do cardápio menor. */
+    .cardapio h2 {
+
+        /* Tamanho reduzido. */
         font-size: 27px;
+
     }
 
+    /* Contato em coluna. */
     .contato {
+
+        /* Empilha os itens. */
         flex-direction: column;
+
+        /* Espaço entre eles. */
+        gap: 20px;
+
+        /* Espaçamento interno menor. */
+        padding: 35px 20px;
+
     }
 
-    .rodape {
-        flex-direction: column;
+    /* Texto do contato centralizado. */
+    .contato-texto {
+
+        /* Centraliza o texto. */
+        text-align: center;
+
     }
+
+    /* Botão do WhatsApp ocupa a largura disponível. */
+    .botao-whatsapp {
+
+        /* Largura total. */
+        width: 100%;
+
+        /* Largura máxima. */
+        max-width: 320px;
+
+    }
+
+    /* Rodapé em coluna. */
+    .rodape {
+
+        /* Empilha os itens. */
+        flex-direction: column;
+
+        /* Centraliza o texto. */
+        text-align: center;
+
+    }
+
+    /* Mapa menor. */
+    .localizacao iframe {
+
+        /* Altura reduzida. */
+        height: 250px;
+
+    }
+
+}
+
+
+/* Celulares pequenos. */
+@media (max-width: 420px) {
+
+    /* Galeria permanece com duas colunas. */
+    .galeria {
+
+        /* Espaço ainda menor. */
+        gap: 8px;
+
+    }
+
+    /* Texto dos produtos menor. */
+    .produto {
+
+        /* Fonte reduzida. */
+        font-size: 14px;
+
+    }
+
+    /* Nome do produto com menos padding. */
+    .nome-produto {
+
+        /* Padding reduzido. */
+        padding: 6px 4px;
+
+    }
+
+}
+
+
+/* Respeita a preferência por menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Remove a rolagem suave. */
+    html {
+
+        /* Rolagem normal. */
+        scroll-behavior: auto;
+
+    }
+
+    /* Remove transições. */
+    *,
+    *::before,
+    *::after {
+
+        /* Desativa transições. */
+        transition: none !important;
+
+    }
+
 }

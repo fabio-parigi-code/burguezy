@@ -1,268 +1,668 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<!--
+    ============================================================
+    BURGER ZY - LANDING PAGE
+    Versão 1.4 - Código didático
+    ============================================================
+    Este arquivo contém a estrutura da página.
+    O CSS fica no arquivo style.css.
+    O JavaScript fica no final do body.
+-->
+
+<html lang="pt-BR"> <!-- informa que o conteúdo está em português do Brasil. -->
 
 <head>
-    <!-- Configurações básicas da página -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="apple-touch-icon" sizes="180x180" href="imagens/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon-16x16.png">
-    <title>BURGER ZY | Hamburgueria Delivery</title>
+    <!--
+        ========================================================
+        BLOCO 1 - CONFIGURAÇÕES DA PÁGINA
+        ========================================================
+        O head contém informações que não aparecem diretamente
+        na tela, mas são usadas pelo navegador e pelos buscadores.
+    -->
 
-    <!-- Arquivo de estilos -->
+    <!-- Define o conjunto de caracteres para aceitar acentos. -->
+    <meta charset="UTF-8">
+
+    <!-- Faz a página se adaptar à largura da tela do celular. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Descrição usada por buscadores como Google. -->
+    <meta name="description" content="BURGER ZY: hamburgueria artesanal em São José do Rio Preto. Conheça o cardápio e peça pelo WhatsApp.">
+
+    <!-- Cor que alguns navegadores usam na barra de endereço. -->
+    <meta name="theme-color" content="#FFC928">
+
+    <!-- Título exibido na aba do navegador. -->
+    <title>BURGER ZY | Hamburgueria Artesanal e Delivery</title>
+
+    <!-- Ícone para iPhone e iPad. -->
+    <link rel="apple-touch-icon" sizes="180x180" href="imagens/apple-touch-icon.png">
+
+    <!-- Favicon para navegadores desktop. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32x32.png">
+
+    <!-- Favicon menor, usado em algumas abas. -->
+    <link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon-16x16.png">
+
+    <!-- Conecta o HTML ao arquivo de estilos. -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <!--
+        ========================================================
+        BLOCO 2 - CABEÇALHO
+        ========================================================
+        O header guarda a logomarca e o título principal da página.
+    -->
 
-    <!-- CABEÇALHO COM A LOGOMARCA -->
     <header class="cabecalho">
+
+        <!-- Logotipo exibido no topo. -->
         <img src="imagens/logo.png" alt="BURGER ZY - Hamburgueria Delivery">
+
+        <!--
+            Título principal da página.
+            A classe sr-only esconde o texto visualmente,
+            mas mantém o conteúdo disponível para leitores de tela.
+        -->
+        <h1 class="sr-only">BURGER ZY — Hamburgueria Artesanal em São José do Rio Preto</h1>
+
     </header>
 
 
-    <!-- BANNER PRINCIPAL: IMAGEM ESTÁTICA -->
-    <section class="banner">
-        <img src="imagens/banner-burger-zy.png"
-             alt="BURGER ZY - Sabor artesanal em cada mordida">
+    <!--
+        ========================================================
+        BLOCO 3 - BANNER PRINCIPAL
+        ========================================================
+        O banner é uma imagem estática que apresenta a marca.
+    -->
+
+    <section class="banner" aria-label="Banner da BURGER ZY"> <!-- section é uma tag semântica, que auxilia na organização da estrutura de nossa página, pode substituir um DIV em diversas situações -->
+
+        <!-- Imagem do banner. -->
+        <img
+            src="imagens/banner-burger-zy.png" 
+            alt="BURGER ZY - Sabor artesanal em cada mordida" 
+            fetchpriority="high"
+            decoding="async"
+        >  <!-- Por enquanto, será uma imagem estática. Um banner com carrossel de imagens poderá ser implementado na V2 do site -->
+
     </section>
 
 
+    <!--
+        ========================================================
+        BLOCO 4 - CONTEÚDO PRINCIPAL
+        ========================================================
+        A tag semântica main envolve o conteúdo central da página.
+    -->
+
     <main>
 
-        <!-- CARDÁPIO COM OITO ESPAÇOS PARA OS PRODUTOS -->
+        <!--
+            ====================================================
+            BLOCO 5 - CARDÁPIO
+            ====================================================
+            Esta seção apresenta os produtos da hamburgueria.
+        -->
+
         <section class="cardapio" id="cardapio">
 
-            <h1>Nosso Cardápio</h1>
+            <!-- Título da seção. -->
+            <h2>Nosso Cardápio</h2>
+
+            <!-- Texto de apoio. -->
             <p>Conheça algumas das nossas opções.</p>
+
+            <!--
+                A div galeria organiza os produtos em grade.
+                Cada produto é um botão porque, ao clicar,
+                abre uma janela com mais informações.
+            -->
 
             <div class="galeria">
 
-                <!-- Produto 1 -->
-                <button class="produto" type="button" data-nome="Hamburguer Salada Zy"
-                        data-descricao="Composto por um suculento hamburguer de carne (150g), exclusivo molho Zy, fatia de cheddar, pão brioche macio, alface, tomate e cebola roxa.">
-                    <img src="imagens/produto-01.webp" alt="Fotografia do Hamburguer Salada Zy">
-                    <span class="nome-produto">Hamburguer Salada Zy</span>
+                <!--
+                    ============================================
+                    PRODUTO 1
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Salada ZY"
+                    data-descricao="Composto por um suculento hambúrguer de carne (150g), exclusivo molho ZY, fatia de cheddar, pão brioche macio, alface, tomate e cebola roxa."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-01.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Salada ZY</span>
+
                 </button>
 
-                <!-- Produto 2 -->
-                <button class="produto" type="button" data-nome="Hamburguer Onion Zy (Cebola Empanada)"
-                        data-descricao="Pão brioche macio, um hambúrguer suculento (150g), fatia de cheddar, onions crocantes, cebola caramelizada e molho barbecue.">
-                    <img src="imagens/produto-02.webp" alt="Fotografia do Hamburguer Onion Zy">
-                    <span class="nome-produto">Hamburguer Onion Zy (Cebola Empanada)</span>
+
+                <!--
+                    ============================================
+                    PRODUTO 2
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Onion ZY (Cebola Empanada)"
+                    data-descricao="Pão brioche macio, um hambúrguer suculento (150g), fatia de cheddar, onions crocantes, cebola caramelizada e molho barbecue."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-02.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Onion ZY (Cebola Empanada)</span>
+
                 </button>
 
-                <!-- Produto 3 -->
-                <button class="produto" type="button" data-nome="Hamburguer Pig Zy (Bacon)"
-                        data-descricao="Um suculento hambúrguer (150g), iconica maionese de bacon, pão brioche macio, fatia de cheddar, fatias de bacon e geleia de bacon com cebola.">
-                    <img src="imagens/produto-03.webp" alt="Fotografia do Hamburguer Pig Zy">
-                    <span class="nome-produto">Hamburguer Pig Zy (Bacon)</span>
+
+                <!--
+                    ============================================
+                    PRODUTO 3
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Pig ZY (Bacon)"
+                    data-descricao="Um suculento hambúrguer (150g), icônica maionese de bacon, pão brioche macio, fatia de cheddar, fatias de bacon e geleia de bacon com cebola."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-03.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Pig ZY (Bacon)</span>
+
                 </button>
 
-                <!-- Produto 4 -->
-                <button class="produto" type="button" data-nome="Hamburguer Rennet Zy (Queijo Coalho)"
-                        data-descricao="Um hambúguer suculento (150g), pão brioche, queijo coalho, mostarda com mel e o bacon.">
-                    <img src="imagens/produto-04.webp" alt="Fotografia do Hamburguer Rennet Zy">
-                    <span class="nome-produto">Hamburguer Rennet Zy (Queijo Coalho)</span>
+
+                <!--
+                    ============================================
+                    PRODUTO 4
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Rennet ZY (Queijo Coalho)"
+                    data-descricao="Um hambúrguer suculento (150g), pão brioche, queijo coalho, mostarda com mel e bacon."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-04.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Rennet ZY (Queijo Coalho)</span>
+
                 </button>
 
-                <!-- Produto 5 -->
-                <button class="produto" type="button" data-nome="Hamburguer Smash Zy"
-                        data-descricao="Dois smash (70g), pão brioche, fatia de cheddar, o inconfundivel molho Zy, cebola roxa e picles de pepino.">
-                    <img src="imagens/produto-05.webp" alt="Fotografia do Hamburguer Smash Zy">
-                    <span class="nome-produto">Hamburguer Smash Zy</span>
+
+                <!--
+                    ============================================
+                    PRODUTO 5
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Smash ZY"
+                    data-descricao="Dois smash (70g), pão brioche, fatia de cheddar, o inconfundível molho ZY, cebola roxa e picles de pepino."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-05.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Smash ZY</span>
+
                 </button>
 
-                <!-- Produto 6 -->
-                <button class="produto" type="button" data-nome="Hamburguer Ribzy (Costela)"
-                        data-descricao="Um hambúrguer suculento(150g), pão brioche macio, fatia de mussarela, rúcula, Catupiry, costela desfiada(60g) e o exclusivo molho Zy.">
-                    <img src="imagens/produto-06.webp" alt="Fotografia do Hamburguer Ribzy (Costela)">
-                    <span class="nome-produto">Hamburguer Ribzy (Costela)</span>
+
+                <!--
+                    ============================================
+                    PRODUTO 6
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Ribzy (Costela)"
+                    data-descricao="Um hambúrguer suculento (150g), pão brioche macio, fatia de mussarela, rúcula, Catupiry, costela desfiada (60g) e o exclusivo molho ZY."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-06.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Ribzy (Costela)</span>
+
                 </button>
 
-                <!-- Produto 7 -->
-                <button class="produto" type="button" data-nome="Hamburguer Catupizy (Disco de Catupiry)"
-                        data-descricao="Pão brioche macio, um suculento hambúrguer artesanal (150g),fatia de cheddar, um disco de Catupiry (100g), rúcula, geleia de pimenta e molho Zy.">
-                    <img src="imagens/produto-07.webp" alt="Fotografia do Hamburguer Catupizy">
-                    <span class="nome-produto">Hamburguer Catupizy (Disco de Catupiry)</span>
+
+                <!--
+                    ============================================
+                    PRODUTO 7
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Catupizy (Disco de Catupiry)"
+                    data-descricao="Pão brioche macio, um suculento hambúrguer artesanal (150g), fatia de cheddar, um disco de Catupiry (100g), rúcula, geleia de pimenta e molho ZY."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-07.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Catupizy (Disco de Catupiry)</span>
+
                 </button>
 
-                <!-- Produto 8 -->
-                <button class="produto" type="button" data-nome="Hamburguer Duplo Chicken Zy"
-                        data-descricao="2 Frango empanado, pão brioche macio, 2 fatia de mussarela, picles de pepino, alface, cebola roxa e molho Zy.">
-                    <img src="imagens/produto-08.webp" alt="Fotografia do Hamburguer Duplo Chicken Zy">
-                    <span class="nome-produto">Hamburguer Duplo Chicken Zy</span>
+
+                <!--
+                    ============================================
+                    PRODUTO 8
+                    ============================================
+                -->
+
+                <button
+                    class="produto"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="janela-produto"
+                    data-nome="Hambúrguer Duplo Chicken ZY"
+                    data-descricao="2 frangos empanados, pão brioche macio, 2 fatias de mussarela, picles de pepino, alface, cebola roxa e molho ZY."
+                >
+
+                    <!-- Imagem do produto. -->
+                    <img
+                        src="imagens/produto-08.webp"
+                        alt=""
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <!-- Nome visível do produto. -->
+                    <span class="nome-produto">Hambúrguer Duplo Chicken ZY</span>
+
                 </button>
 
             </div>
+
         </section>
 
 
-        <!-- APRESENTAÇÃO DA HAMBURGUERIA -->
+        <!--
+            ====================================================
+            BLOCO 6 - SOBRE A HAMBURGUERIA
+            ====================================================
+            Esta seção apresenta a história e a proposta da marca.
+        -->
+
         <section class="sobre">
+
+            <!-- Título da seção. -->
             <h2>Conheça a BURGER ZY</h2>
+
+            <!-- Texto de apresentação. -->
             <p>
                 A BURGER ZY é uma hamburgueria delivery.
-                Na BURGER ZY, cada hambúrguer é uma oportunidade de surpreender. 
+                Na BURGER ZY, cada hambúrguer é uma oportunidade de surpreender.
                 Somos uma hamburgueria artesanal que une sabor, criatividade e paixão pela gastronomia,
-                 buscando inovar a cada receita para oferecer experiências únicas em cada mordida. 
-                 Explore nosso cardápio, descubra novas combinações e encontre seu próximo hambúrguer favorito. 
-                 Seu próximo pedido pode ser uma deliciosa surpresa!
+                buscando inovar a cada receita para oferecer experiências únicas em cada mordida.
+                Explore nosso cardápio, descubra novas combinações e encontre seu próximo hambúrguer favorito.
+                Seu próximo pedido pode ser uma deliciosa surpresa!
             </p>
+
         </section>
 
 
-        <!-- CONTATO PELO WHATSAPP -->
+        <!--
+            ====================================================
+            BLOCO 7 - CONTATO PELO WHATSAPP
+            ====================================================
+            Esta seção convida o visitante a fazer um pedido.
+        -->
+
         <section class="contato">
-            <div>
+
+            <!-- Bloco com o texto do contato. -->
+            <div class="contato-texto">
+
+                <!-- Título da seção. -->
                 <h2>Gostou? Faça seu pedido!</h2>
+
+                <!-- Texto de apoio. -->
                 <p>Entre em contato conosco pelo WhatsApp.</p>
+
             </div>
-            
-        <!-- BOTÃO DE CHAMADA PARA O WHATSAPP -->
-            <a href="https://wa.me/55017991306433" class="botao-whatsapp"
-            target="_blank" rel="noopener noreferrer">
 
-                <img src="imagens/whatsapp.svg" alt="">
+            <!--
+                Link que abre uma conversa no WhatsApp.
+                target="_blank" abre em uma nova aba.
+                rel="noopener noreferrer" aumenta a segurança.
+            -->
 
+            <a
+                href="https://wa.me/5517991306433"
+                class="botao-whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+            > <!-- noopener noreferrer ajudam a não rastrear a página de origem do link -->
+
+                <!-- Ícone do WhatsApp. -->
+                <img src="imagens/whatsapp.svg" alt="" aria-hidden="true">
+
+                <!-- Texto visível do botão. -->
                 Fale conosco no WhatsApp
+
             </a>
+
         </section>
 
-        
 
+        <!--
+            ====================================================
+            BLOCO 8 - LOCALIZAÇÃO
+            ====================================================
+            Esta seção mostra o mapa com o endereço da hamburgueria.
+        -->
 
-        <!-- LOCALIZAÇÃO -->
         <section class="localizacao">
+
+            <!-- Título da seção. -->
             <h2>Onde estamos?</h2>
+
+            <!-- Texto de apoio. -->
             <p>Confira nossa localização.</p>
+
+            <!--
+                iframe incorpora o mapa do Google.
+                title descreve o mapa para leitores de tela.
+                loading="lazy" adia o carregamento do mapa.
+            -->
 
             <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3729.754426121362!2d-49.410479099999996!3d-20.801220599999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94bdad860fb9bb7d%3A0x867e4e3cf855e10c!2sBurguer%20zy!5e0!3m2!1spt-BR!2sbr!4v1795290308741!5m2!1spt-BR!2sbr"
                 title="Localização da BURGER ZY no Google Maps"
-                loading="lazy">
-            </iframe>
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+
         </section>
 
     </main>
 
 
-   
-<!-- RODAPÉ -->
-<footer class="rodape">
+    <!--
+        ========================================================
+        BLOCO 9 - RODAPÉ
+        ========================================================
+        O footer reúne logomarca, endereço, telefone e redes sociais.
+    -->
 
-    <!-- LOGOMARCA -->
-    <img src="imagens/logo.png" alt="BURGER ZY">
+    <footer class="rodape">
 
-    <!-- ENDEREÇO E TELEFONE -->
-    <div class="informacoes">
-        <p>Endereço: R. Santa Paula, 5061 - Parque R L tebar, São José do Rio Preto - SP, 15040-367</p>
-        <p>Telefone: (017) 99130 - 6433</p>
-    </div>
+        <!-- Logotipo do rodapé. -->
+        <img src="imagens/logo.png" alt="BURGER ZY">
 
-    <!-- ÍCONES DAS REDES SOCIAIS E ANOTAI -->
-    <div class="redes-sociais">
+        <!--
+            Endereço e telefone.
+            A tag address é usada para informações de contato.
+        -->
 
-        <!-- INSTAGRAM -->
-        <a href="https://www.instagram.com/burguer.zy/"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Instagram da BURGER ZY">
+        <address class="informacoes">
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18"
-                      rx="5" fill="none" stroke="currentColor"
-                      stroke-width="2"/>
-                <circle cx="12" cy="12" r="4"
-                        fill="none" stroke="currentColor"
-                        stroke-width="2"/>
-                <circle cx="18" cy="6" r="1.2" fill="currentColor"/>
-            </svg>
+            <!-- Endereço físico. -->
+            <p>Endereço: R. Santa Paula, 5061 - Parque R L Tebar, São José do Rio Preto - SP, 15040-367</p>
 
-        </a>
+            <!-- Telefone clicável. -->
+            <p>Telefone: <a href="tel:+5517991306433">(17) 99130-6433</a></p>
 
-        <!-- FACEBOOK -->
-        <a href="https://www.facebook.com/p/Burguer-ZY-61578374560466/"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Facebook da BURGER ZY">
+        </address>
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor"
-                      d="M13.5 21v-8h2.7l.4-3h-3.1V8.1
-                      c0-.9.3-1.5 1.6-1.5h1.6V3.9
-                      c-.8-.1-1.7-.2-2.5-.2
-                      -2.5 0-4.2 1.5-4.2 4.3V10H7.5v3H10v8z"/>
-            </svg>
+        <!-- Bloco com os ícones das redes sociais. -->
+        <div class="redes-sociais">
 
-        </a>
+            <!-- Link do Instagram. -->
+            <a
+                href="https://www.instagram.com/burguer.zy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram da BURGER ZY"
+            >
 
-        <!-- ANOTAI -->
-        <a href="https://pedido.anota.ai/loja/burgz-1?f=msa"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="AnotAI da BURGER ZY">
+                <!-- Ícone do Instagram. -->
+                <img src="imagens/instagram.svg" alt="" width="22" height="22">
 
-            <span class="icone-anotai">AI</span>
+            </a>
 
-        </a>
+            <!-- Link do Facebook. -->
+            <a
+                href="https://www.facebook.com/p/Burguer-ZY-61578374560466/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook da BURGER ZY"
+            >
 
-    </div>
+                <!-- Ícone do Facebook. -->
+                <img src="imagens/facebook.svg" alt="" width="22" height="22">
 
-    <!-- DIREITOS AUTORAIS -->
-    <p class="direitos">
-        © 2026 - Todos os direitos reservados.
-    </p>
+            </a>
 
-</footer>
+            <!-- Link do AnotAI. -->
+            <a
+                href="https://pedido.anota.ai/loja/burgz-1?f=msa"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AnotAI da BURGER ZY"
+            >
+
+                <!-- Ícone textual do AnotAI. -->
+                <span class="icone-anotai" aria-hidden="true">AI</span>
+
+            </a>
+
+        </div>
+
+        <!-- Texto de direitos autorais. -->
+        <p class="direitos">© 2026 - Todos os direitos reservados.</p>
+
+    </footer>
 
 
-    <!-- JANELA SIMPLES PARA MOSTRAR O NOME E A DESCRIÇÃO DO PRODUTO -->
-    <dialog id="janela-produto">
-        <button type="button" id="fechar" aria-label="Fechar janela">X</button>
-        <img id="imagem-ampliada" src="" alt="">
-        <h2 id="nome-ampliado"></h2>
-        <p id="descricao-ampliada"></p>
+    <!--
+        ========================================================
+        BLOCO 10 - JANELA DE DETALHES DO PRODUTO
+        ========================================================
+        O dialog é uma janela modal nativa do HTML.
+        Ela é aberta pelo JavaScript quando um produto é clicado.
+    -->
+
+    <dialog
+        id="janela-produto"
+        aria-labelledby="nome-ampliado"
+        aria-describedby="descricao-ampliada"
+    >
+
+        <!-- Container interno da janela. -->
+        <div class="conteudo-dialogo">
+
+            <!-- Botão que fecha a janela. -->
+            <button type="button" id="fechar" aria-label="Fechar janela">×</button>
+
+            <!-- Imagem ampliada do produto. -->
+            <img id="imagem-ampliada" alt="">
+
+            <!-- Nome do produto. -->
+            <h2 id="nome-ampliado"></h2>
+
+            <!-- Descrição do produto. -->
+            <p id="descricao-ampliada"></p>
+
+        </div>
+
     </dialog>
 
 
-    <!-- JAVASCRIPT: ABRIR E FECHAR A JANELA DOS PRODUTOS -->
-    <script>
+    <!--
+        ========================================================
+        BLOCO 11 - JAVASCRIPT
+        ========================================================
+        Este script controla a abertura e o fechamento da janela.
+    -->
 
-        // Seleciona os produtos e os elementos da janela
+    <script>
+        // Seleciona todos os botões de produto.
         const produtos = document.querySelectorAll(".produto");
+
+        // Seleciona a janela modal.
         const janela = document.getElementById("janela-produto");
+
+        // Seleciona a imagem ampliada.
         const imagemAmpliada = document.getElementById("imagem-ampliada");
+
+        // Seleciona o título da janela.
         const nomeAmpliado = document.getElementById("nome-ampliado");
+
+        // Seleciona a descrição da janela.
         const descricaoAmpliada = document.getElementById("descricao-ampliada");
+
+        // Seleciona o botão de fechar.
         const botaoFechar = document.getElementById("fechar");
 
-        // Quando um produto for clicado, mostra seu nome e sua descrição
-        produtos.forEach(function(produto) {
-            produto.addEventListener("click", function() {
-                imagemAmpliada.src = produto.querySelector("img").src;
-                imagemAmpliada.alt = produto.dataset.nome;
+        // Percorre todos os produtos.
+        produtos.forEach(function (produto) {
+
+            // Adiciona um evento de clique em cada produto.
+            produto.addEventListener("click", function () {
+
+                // Encontra a imagem dentro do botão clicado.
+                const imagemProduto = produto.querySelector("img");
+
+                // Copia o caminho da imagem para a janela.
+                imagemAmpliada.src = imagemProduto.src;
+
+                // A imagem é decorativa, pois o título já informa o nome.
+                imagemAmpliada.alt = "";
+
+                // Copia o nome do produto para a janela.
                 nomeAmpliado.textContent = produto.dataset.nome;
+
+                // Copia a descrição do produto para a janela.
                 descricaoAmpliada.textContent = produto.dataset.descricao;
+
+                // Abre a janela como modal.
                 janela.showModal();
+
             });
+
         });
 
-        // Fecha a janela ao clicar no botão
-        botaoFechar.addEventListener("click", function() {
+        // Fecha a janela ao clicar no botão "X".
+        botaoFechar.addEventListener("click", function () {
+
+            // Fecha a janela.
             janela.close();
+
         });
 
-        // Fecha a janela ao clicar na área escura ao redor
-        janela.addEventListener("click", function(evento) {
+        // Fecha a janela ao clicar na área escura ao redor.
+        janela.addEventListener("click", function (evento) {
+
+            // Verifica se o clique foi no próprio dialog, e não no conteúdo.
             if (evento.target === janela) {
-                janela.close();
-            }
-        });
 
+                // Fecha a janela.
+                janela.close();
+
+            }
+
+        });
     </script>
 
 </body>
 </html>
-    
