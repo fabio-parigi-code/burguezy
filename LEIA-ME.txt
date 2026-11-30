@@ -1,18 +1,199 @@
-BURGER ZY - SITE INICIAL
+Landing Page da Hamburgueria BURGER ZY
+================================================================
 
-Arquivos:
-- index.html: conteúdo da página e JavaScript simples.
-- style.css: estilos da página.
-- imagens/logo.png: logomarca fornecida.
-- imagens/banner-burger-zy.png: banner estático.
+Projeto acadêmico desenvolvido para apresentação dos alunos do primeiro
+período do curso de Informática para Negócios - Período Noturno - da 
+Fatec São José do Rio Preto.
 
-O site usa HTML, CSS e JavaScript puro, sem frameworks.
+Autores: Arthur Ferreira da Silva
+	 Fabio Aparecido Parigi
+	 Igor Augusto Soares da Costa
 
-O conteúdo já está definido com:
-- Apresentação e objetivo do projeto BURGER ZY.
-- Tecnologias utilizadas e funcionalidades.
-- Identidade visual e paleta de cores.
-- Estrutura de diretórios.
-- Instruções para execução local.
-- Pendências para publicação.
-- Próximas melhorias previstas incluem comentários e refinamentos do código.
+
+Marca: BURGER ZY
+----------------------------------------------------------------
+1. VISÃO GERAL
+----------------------------------------------------------------
+
+Landing page simples de uma hamburgueria, feita com HTML, CSS e JavaScript.
+
+A página contém:
+- Logomarca e banner da marca.
+- Cardápio com oito produtos.
+- Janela modal com imagem, nome e descrição de cada produto.
+- Seção institucional sobre a hamburgueria.
+- Botão de contato pelo WhatsApp.
+- Mapa com a localização.
+- Rodapé com endereço, telefone e redes sociais.
+
+----------------------------------------------------------------
+2. V1.0 — VERSÃO ORIGINAL
+----------------------------------------------------------------
+
+A primeira versão enviada ao repositório já estava funcional, com HTML semântico, grid de quatro
+colunas, layout responsivo, modal com <dialog>, mapa com lazy loading e ícones sociais em SVG inline.
+
+Pontos identificados para melhoria:
+- Link do WhatsApp com possível dígito extra.
+- Ausência de um Favicon.
+- Telefone sem link clicável.
+- Logotipos com risco de corte.
+- Falta de foco visível para navegação por teclado.
+- Diálogo sem nome acessível.
+- Imagens de produtos com texto alternativo redundante.
+- Botão de fechar usando float.
+- Galeria apertada em celulares pequenos.
+- Ausência de meta description.
+- Inconsistências de grafia e de marca.
+- Cores repetidas no CSS.
+
+----------------------------------------------------------------
+3. V1.1 — ACESSIBILIDADE, CONTEÚDO E LAYOUT
+----------------------------------------------------------------
+
+Contato e links:
+- Link do WhatsApp corrigido para 5517991306433.
+- Telefone formatado como (17) 99130-6433 e transformado em link tel:.
+- Endereço passou a usar a tag <address>.
+
+Imagens:
+- Logotipos com height: auto e object-fit: contain, evitando cortes.
+- Imagens dos produtos com alt="".
+- Imagens com loading="lazy" e decoding="async".
+- Dimensões 400x300 nos produtos para reduzir deslocamento de layout.
+- Banner com fetchpriority="high" e decoding="async".
+
+Acessibilidade:
+- Foco visível em produtos, botão do WhatsApp, redes sociais e botão de fechar.
+- Diálogo com aria-labelledby e aria-describedby.
+- Botões de produto com aria-haspopup="dialog" e aria-controls.
+- Botão de fechar com position: absolute, sem float.
+- Conteúdo do diálogo em uma div, evitando fechamento acidental.
+- Diálogo com max-height: 90vh e rolagem interna.
+
+Layout e CSS:
+- Uma coluna para telas abaixo de 420px.
+- Variáveis CSS para as cores principais.
+- Fonte do sistema no body.
+- font: inherit nos botões.
+- Transições suaves nos hovers.
+- Respeito a prefers-reduced-motion.
+
+SEO e conteúdo:
+- Meta description, theme-color e Open Graph básico.
+- <h1> visualmente oculto com a proposta principal.
+- "Nosso Cardápio" passou a ser <h2>.
+- Correções de português
+- Padronização da marca para BURGER ZY.
+
+----------------------------------------------------------------
+4. V1.2 — SIMPLIFICAÇÃO DO HTML
+----------------------------------------------------------------
+
+- SVGs inline do Instagram e do Facebook removidos do HTML.
+- Criados os arquivos imagens/instagram.svg e imagens/facebook.svg.
+- HTML passou a usar <img> para carregar os ícones.
+- Como SVG via <img> não herda currentColor, os arquivos usam amarelo fixo.
+- O CSS aplica filter: brightness(0) no hover e no foco, deixando o ícone preto.
+- O ícone do AnotAI permaneceu como texto "AI".
+
+----------------------------------------------------------------
+5. V1.3 — AJUSTES VISUAIS
+----------------------------------------------------------------
+
+- Logotipo do topo aumentado de 250px para 300px.
+- Logotipo do rodapé reduzido de 180px para 150px.
+- Seção de contato com espaçamento maior.
+- Texto alinhado à esquerda e botão alinhado à direita na secção Fale conosco.
+- Uso de Flexbox com space-between em vez de float.
+- Galeria mantém duas colunas em celulares, inclusive em telas pequenas.
+- Em telas muito estreitas, gap e fonte dos produtos são reduzidos.
+- Demais blocos continuam empilhando em uma coluna quando necessário.
+
+----------------------------------------------------------------
+6. V1.4 — CÓDIGO DOCUMENTADO
+----------------------------------------------------------------
+
+HTML:
+- Indentação padronizada com quatro espaços.
+- Maior espaçamento entre as grandes seções.
+- Comentários explicando cada bloco e cada linha relevante.
+- Separação visual dos blocos: configurações, cabeçalho, banner,
+  conteúdo principal, cardápio, sobre, contato, localização,
+  rodapé, diálogo e JavaScript.
+- Comentários didáticos no JavaScript.
+
+CSS:
+- Indentação padronizada e maior espaçamento entre blocos.
+- Comentários explicando o papel de cada propriedade.
+- Organização em blocos: variáveis, reset, cabeçalho, banner,
+  cardápio, galeria, sobre, contato, localização, rodapé,
+  redes sociais, direitos autorais, janela de produto e responsividade.
+- Explicações sobre Flexbox, Grid, media queries, foco visível
+  e acessibilidade.
+
+Resultado: código fácil de estudar, explicar e manter, sem mudanças visuais.
+
+----------------------------------------------------------------
+7. ESTRUTURA DE ARQUIVOS DA V1.4
+----------------------------------------------------------------
+
+/
+├── index.html
+├── style.css
+├── LEIAME.txt
+└── imagens/
+    ├── instagram.svg
+    ├── facebook.svg
+    ├── logo.png
+    ├── banner-burger-zy.png
+    ├── whatsapp.svg
+    ├── produto-01.webp
+    ├── produto-02.webp
+    ├── produto-03.webp
+    ├── produto-04.webp
+    ├── produto-05.webp
+    ├── produto-06.webp
+    ├── produto-07.webp
+    ├── produto-08.webp
+    ├── favicon-16x16.png
+    ├── favicon-32x32.png
+    └── apple-touch-icon.png
+
+----------------------------------------------------------------
+8. RESUMO DAS MELHORIAS
+----------------------------------------------------------------
+
+Conteúdo........: WhatsApp, telefone, endereço e grafia corrigidos.
+Acessibilidade..: foco visível, diálogo acessível, alt adequado e teclado.
+Responsividade..: grid adaptável, duas colunas no celular.
+Performance.....: lazy loading, dimensões de imagem e banner prioritário.
+SEO.............: meta description, Open Graph, theme-color e títulos.
+Organização.....: variáveis CSS, blocos comentados e SVGs externos.
+Didática........: comentários linha a linha no HTML, CSS e JavaScript.
+
+----------------------------------------------------------------
+9. OBSERVAÇÕES FINAIS
+----------------------------------------------------------------
+
+- O banner ainda utiliza largura de exibição fixa, pois a área que ele
+ocupa poderá ser substituída por um carrossel de imagens na versão 2.0 do site.
+- O projeto não depende de bibliotecas externas, nem utiliza frameworks em sua composição.
+- Pode ser publicado no GitHub Pages, Netlify, Vercel ou outra
+  hospedagem estática de forma Gratuita.
+- A aquisição de um domínio e serviço de hospedagem de sites foi apresentada ao proprietário da
+BurguerZY, ficando pendente a aprovação deste para publicar o website de forma comercial.
+
+----------------------------------------------------------------
+10. HISTÓRICO RESUMIDO
+----------------------------------------------------------------
+
+V1.0 — Primeira versão funcional.
+V1.1 — Correções de acessibilidade, conteúdo, SEO e layout.
+V1.2 — Simplificação do HTML e externalização dos SVGs.
+V1.3 — Ajustes visuais de logos, contato e responsividade.
+V1.4 — Código didático, comentado e organizado para aula.
+
+----------------------------------------------------------------
+
+
